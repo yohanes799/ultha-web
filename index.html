@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kejutan Spesial Ulang Tahun! ✨</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Bokeh/Starfield Effect -->
+    <canvas id="bokehCanvas"></canvas>
+
+    <!-- Background Music (Audio Web API Synth Controls) -->
+    <div class="audio-control-container">
+        <button id="musicToggle" class="audio-btn" aria-label="Toggle Music">
+            <i class="fas fa-music"></i>
+            <span class="music-wave">
+                <span></span><span></span><span></span><span></span>
+            </span>
+        </button>
+    </div>
+
+    <!-- SCREEEN 1: Surprise Gateway (The Envelope/Box) -->
+    <main id="gatewayScreen" class="screen active">
+        <div class="envelope-wrapper">
+            <div class="glowing-orb"></div>
+            <div class="envelope-card glass">
+                <div class="envelope-badge">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <h2>Ada pesan misterius untukmu...</h2>
+                <p>Seseorang telah mengirimkan hadiah digital spesial ini untuk merayakan hari istimewamu. Apakah kamu siap membukanya?</p>
+                
+                <button id="openSurpriseBtn" class="btn btn-primary btn-glow">
+                    <span>Buka Kejutan 🎁</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SCREEN 2: Main Surprise Dashboard -->
+    <main id="dashboardScreen" class="screen">
+        <div class="dashboard-container">
+            <!-- Row 1: Header Welcome Section -->
+            <header class="surprise-header glass">
+                <h1 class="glow-text">Selamat Ulang Tahun! 🎉</h1>
+                <p class="celebrant-subtext">Hari ini adalah harimu yang luar biasa, <span id="celebrantNameText" class="highlight-text">Sahabat Terbaik</span>!</p>
+            </header>
+
+            <!-- Row 2: Grid Layout -->
+            <div class="dashboard-grid">
+                <!-- Column 1: Polaroid Portrait -->
+                <section class="grid-card polaroid-section glass hover-3d" id="polaroidCard">
+                    <div class="polaroid-frame">
+                        <div class="polaroid-img-wrapper">
+                            <img id="celebrantPhoto" src="assets/birthday_girl.png" alt="Orang Spesial">
+                            <div class="polaroid-sparkles"></div>
+                        </div>
+                        <div class="polaroid-caption">
+                            <h3 id="polaroidCaptionName">Sahabat Terbaik</h3>
+                            <p id="polaroidCaptionDate"><i class="far fa-calendar-alt"></i> 28 Mei 2000</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Column 2: The Core Surprise (Countdown & Wishes) -->
+                <section class="grid-card center-section">
+                    <!-- Live Countdown Timer Card -->
+                    <div class="countdown-card glass">
+                        <h3>Waktu Hidup Penuh Kebahagiaan ✨</h3>
+                        <p class="countdown-intro">Kamu telah menyebarkan senyuman di dunia ini selama:</p>
+                        <div class="countdown-grid">
+                            <div class="time-box">
+                                <span id="cdYears" class="time-num">00</span>
+                                <span class="time-label">Tahun</span>
+                            </div>
+                            <div class="time-box">
+                                <span id="cdMonths" class="time-num">00</span>
+                                <span class="time-label">Bulan</span>
+                            </div>
+                            <div class="time-box">
+                                <span id="cdDays" class="time-num">00</span>
+                                <span class="time-label">Hari</span>
+                            </div>
+                            <div class="time-box">
+                                <span id="cdHours" class="time-num">00</span>
+                                <span class="time-label">Jam</span>
+                            </div>
+                            <div class="time-box">
+                                <span id="cdMinutes" class="time-num">00</span>
+                                <span class="time-label">Menit</span>
+                            </div>
+                            <div class="time-box">
+                                <span id="cdSeconds" class="time-num">00</span>
+                                <span class="time-label">Detik</span>
+                            </div>
+                        </div>
+                        <div class="time-ms-box">
+                            <span id="cdMs" class="time-num-ms">000</span>
+                            <span class="time-label-ms">Milidetik</span>
+                        </div>
+                    </div>
+
+                    <!-- Wishing Letter Envelope -->
+                    <div class="letter-card glass" id="wishLetterCard">
+                        <div class="letter-badge">
+                            <i class="fas fa-heart animate-pulse"></i> Surat Harapan
+                        </div>
+                        <div class="letter-paper">
+                            <div class="letter-line font-handwritten" id="celebrantWishText">
+                                Hari ini adalah lembaran baru dalam hidupmu. Semoga di usiamu yang baru ini, setiap langkahmu dipenuhi dengan kebahagiaan yang melimpah, impianmu tercapai satu per satu, dan senyumanmu selalu menerangi orang-orang di sekitarmu. Teruslah menjadi versi terbaik dirimu. Selamat hari lahir! 💖
+                            </div>
+                            <div class="letter-signature font-handwritten">
+                                Dari Seseorang yang Menghargaimu ✨
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Column 3: The Virtual Birthday Cake -->
+                <section class="grid-card cake-section glass">
+                    <h3>Tiup Lilin & Buat Harapan! 🎂</h3>
+                    <p class="cake-instruction">Klik lilin untuk meniupnya secara virtual</p>
+                    
+                    <div class="cake-container">
+                        <!-- Plate / Stand -->
+                        <div class="cake-stand"></div>
+                        
+                        <!-- Cake Body -->
+                        <div class="cake">
+                            <div class="cake-layer-bottom"></div>
+                            <div class="cake-layer-middle"></div>
+                            <div class="cake-layer-top"></div>
+                            <div class="cake-icing"></div>
+                            
+                            <!-- Interactive Candles -->
+                            <div class="candles-wrapper">
+                                <div class="candle" id="candle1">
+                                    <div class="candle-stick"></div>
+                                    <div class="candle-wick"></div>
+                                    <div class="candle-flame"></div>
+                                    <div class="smoke"></div>
+                                </div>
+                                <div class="candle" id="candle2">
+                                    <div class="candle-stick"></div>
+                                    <div class="candle-wick"></div>
+                                    <div class="candle-flame"></div>
+                                    <div class="smoke"></div>
+                                </div>
+                                <div class="candle" id="candle3">
+                                    <div class="candle-stick"></div>
+                                    <div class="candle-wick"></div>
+                                    <div class="candle-flame"></div>
+                                    <div class="smoke"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cakeMessage" class="cake-message hidden">
+                        <i class="fas fa-wand-magic-sparkles animate-bounce"></i>
+                        <h4>Harapanmu Telah Terkirim ke Bintang-Bintang! ✨</h4>
+                        <p>Semoga semua keinginan tulusmu terkabul di tahun yang indah ini.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Float Floating Balloons Decor -->
+        <div class="balloons-bg" id="balloonsBg"></div>
+    </main>
+
+    <!-- LIVE CUSTOMIZER: Bottom Slider Drawer -->
+    <div id="customizerDrawer" class="customizer-drawer glass">
+        <button id="customizerToggle" class="customizer-toggle-btn" aria-label="Open Editor">
+            <i class="fas fa-cog"></i> <span>Edit Data Kejutan</span>
+        </button>
+        <div class="customizer-content">
+            <h3><i class="fas fa-edit"></i> Edit Kartu Kejutan Ini</h3>
+            <p class="customizer-help">Ubah informasi di bawah untuk menyesuaikan ucapan ulang tahun ini secara instan!</p>
+            
+            <form id="customizerForm" class="customizer-form">
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="inputName"><i class="fas fa-user"></i> Nama Lengkap</label>
+                        <input type="text" id="inputName" placeholder="Contoh: Sarah Aulia" value="Sarah Aulia" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputBirthdate"><i class="fas fa-calendar"></i> Tanggal Lahir</label>
+                        <input type="date" id="inputBirthdate" value="2000-05-28" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Foto Penerima Ulang Tahun</label>
+                    <div class="photo-input-choices">
+                        <div class="file-upload-wrapper">
+                            <button type="button" class="btn btn-secondary file-upload-btn">
+                                <i class="fas fa-upload"></i> Unggah Foto Lokal
+                            </button>
+                            <input type="file" id="inputPhotoFile" accept="image/*">
+                        </div>
+                        <span class="or-separator">atau</span>
+                        <input type="url" id="inputPhotoUrl" placeholder="Tempel URL Gambar (https://...)" class="input-url">
+                    </div>
+                    <p class="input-tip">Tips: Anda dapat mengunggah file foto dari komputer Anda atau menempelkan URL gambar langsung.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputWishes"><i class="fas fa-pen-fancy"></i> Pesan & Harapan Spesial</label>
+                    <textarea id="inputWishes" rows="4" placeholder="Tuliskan ucapan dan harapan tulus Anda di sini..." required>Hari ini adalah lembaran baru dalam hidupmu. Semoga di usiamu yang baru ini, setiap langkahmu dipenuhi dengan kebahagiaan yang melimpah, impianmu tercapai satu per satu, dan senyumanmu selalu menerangi orang-orang di sekitarmu. Teruslah menjadi versi terbaik dirimu. Selamat hari lahir! 💖</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-glow">Simpan Perubahan ✨</button>
+                    <button type="button" id="resetCustomizerBtn" class="btn btn-text">Reset Default</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Wish Pop-up / Overlay Modal when candles are all blown out -->
+    <div id="wishOverlay" class="wish-overlay glass">
+        <div class="wish-modal glass font-handwritten">
+            <button id="closeOverlayBtn" class="close-overlay"><i class="fas fa-times"></i></button>
+            <div class="modal-heart"><i class="fas fa-heart animate-beat"></i></div>
+            <h2>Selamat Ulang Tahun!</h2>
+            <div class="modal-divider"></div>
+            <p class="modal-wishes-text" id="modalWishesText">
+                Semoga kebahagiaan selalu menyertaimu. Make a wish and let the magic happen! ✨
+            </p>
+            <div class="modal-signature" id="modalSignatureText">Dari Seseorang yang Peduli</div>
+            <button id="modalActionBtn" class="btn btn-primary">Aamiin ✨</button>
+        </div>
+    </div>
+
+    <!-- Confetti canvas container -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
